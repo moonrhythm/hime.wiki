@@ -1,1 +1,17 @@
-Welcome to the hime wiki!
+Welcome to the Hime wiki!
+
+Hime is a "bring your own handler" Go web framework.
+
+Aim to increase productivity for developing MPA (Multiple-Page Application website).
+
+### Core focus
+
+- Add standard to code
+- Compatible with net/http compatible router
+- Compatible with http.Handler
+- Compatible with net/http middlewares
+- Use standard html/template for views
+- Built-in core functions for build web server
+- Reduce developer bugs
+
+Hime **DO NOT** aim to be the fastest web framework.
