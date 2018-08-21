@@ -81,3 +81,7 @@ func main() {
 	}
 }
 ```
+
+---
+
+Next, see how to use [router](https://github.com/acoshift/hime/wiki/Router)
