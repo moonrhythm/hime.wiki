@@ -1,5 +1,5 @@
 Route is a `map[string]string` use for global route storage
-like [Global](https://github.com/acoshift/hime/wiki/Global).
+like [Global](./Global).
 
 It's handy to use `Route` to store routes combine with `ctx.RedirectTo`
 
