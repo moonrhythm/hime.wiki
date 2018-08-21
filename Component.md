@@ -16,3 +16,7 @@ app.Template().
 	ParseFiles("index", "index.tmpl").
 	ParseFiles("about-us", "about-us.tmpl")
 ```
+
+---
+
+Next, see how to use [Config](file-config) hime from file.
