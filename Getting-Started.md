@@ -84,4 +84,4 @@ func main() {
 
 ---
 
-Next, see how to use [Router](../Router)
+Next, see how to use [Router](./Router)
