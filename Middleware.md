@@ -48,7 +48,7 @@ func logRequest(h http.Handler) http.Handler {
 }
 ```
 
-### Using acoshift/middleware
+### Using [acoshift/middleware](https://github.com/acoshift/middleware)
 
 ```go
 package main
@@ -103,7 +103,7 @@ func logRequest(h http.Handler) http.Handler {
 }
 ```
 
-### Using justinas/alice
+### Using [justinas/alice](https://github.com/justinas/alice)
 
 ```go
 h := alice.New(
