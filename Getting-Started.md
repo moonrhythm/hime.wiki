@@ -84,4 +84,4 @@ func main() {
 
 ---
 
-Next, see how to use [router](https://github.com/acoshift/hime/wiki/Router)
+Next, see how to use [Router](https://github.com/acoshift/hime/wiki/Router)
