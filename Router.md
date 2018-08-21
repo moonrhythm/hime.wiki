@@ -110,4 +110,4 @@ func hello(ctx *hime.Context) error {
 
 ---
 
-Next, see how to load [Template](https://github.com/acoshift/hime/wiki/Template)
+Next, see how to using [Template](./Template)
