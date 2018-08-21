@@ -35,7 +35,7 @@ func hello(ctx *hime.Context) error {
 }
 ```
 
-## Using gorilla/mux
+## Using [gorilla/mux](http://github.com/gorilla/mux)
 
 ```go
 package main
@@ -71,7 +71,7 @@ func hello(ctx *hime.Context) error {
 }
 ```
 
-## Using julienschmidt/httprouter
+## Using [julienschmidt/httprouter](https://github.com/julienschmidt/httprouter)
 
 ```go
 package main
