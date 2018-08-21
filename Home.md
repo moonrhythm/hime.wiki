@@ -16,6 +16,8 @@ Aim to increase productivity for developing MPA (Multiple-Page Application websi
 
 Hime **DO NOT** aim to be the fastest web framework.
 
+See [Getting-Started](https://github.com/acoshift/hime/wiki/Getting-Started) for start using Hime
+
 ## Example
 
 ```go
