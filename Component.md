@@ -19,4 +19,4 @@ app.Template().
 
 ---
 
-Next, see how to use [Config](file-config) hime from file.
+Next, see how to [Config](file-config) hime from file.
