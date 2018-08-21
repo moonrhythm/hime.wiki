@@ -110,4 +110,4 @@ func hello(ctx *hime.Context) error {
 
 ---
 
-Next, see how to using [Template](./Template)
+Next, see how to use [Template](./Template)
