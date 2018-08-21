@@ -81,9 +81,7 @@ app.ParseConfigFile("server.yaml")
 app.ParseConfigFile("routes.yaml")
 ```
 
-## Template
-
-Template can load separate.
+## Separate template config
 
 ```yaml
 # web.yaml
