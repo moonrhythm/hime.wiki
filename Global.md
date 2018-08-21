@@ -24,3 +24,9 @@ func version(ctx *hime.Context) error {
 	return ctx.String("%s: %s", ctx.Global("AppName"), ctx.Global("AppVersion"))
 }
 ```
+
+Hime will inject template func to retrieve global data inside template
+
+```html
+<h1>{{global "AppName"}}: {{global "AppVersion"}}</h1>
+```
