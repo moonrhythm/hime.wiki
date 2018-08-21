@@ -70,6 +70,49 @@ func index(ctx *hime.Context) error {
 }
 ```
 
+## Layout
+
+```html
+<!-- layout.tmpl -->
+{{define "root"}}
+<!doctype html>
+<title>Hime Example</title>
+<div id="app">
+	{{template "body" .}}
+</div>
+{{end}}
+```
+
+```html
+<!-- template/index.tmpl -->
+{{define "body"}}
+<h1>Hello, {{.Name}}</h1>
+{{end}}
+```
+
+```go
+app.Template().
+	Dir("template").
+	Root("root").
+	ParseFiles("index", "index.tmpl", "layout.tmpl")
+```
+
+Use `template.Root` to lookup template when parsing.
+
+Output
+
+```html
+
+<!doctype html>
+<title>Hime Example</title>
+<div id="app">
+	
+<h1>Hello, Hime</h1>
+
+</div>
+
+```
+
 ---
 
 Next, see how to [Minify Template](https://github.com/acoshift/hime/wiki/Minify-Template),
