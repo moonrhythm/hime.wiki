@@ -107,3 +107,7 @@ func hello(ctx *hime.Context) error {
 	return ctx.String("Hello, %s", name)
 }
 ```
+
+---
+
+Next, see how to load [Template](https://github.com/acoshift/hime/wiki/Template)
