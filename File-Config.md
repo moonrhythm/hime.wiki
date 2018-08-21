@@ -55,7 +55,7 @@ app.ParseConfigFile("config.yaml")
 ## Split multiple files
 
 When parsing config, hime won't remove old config,
-but will override if new config contain that field.
+but will add or override if new config contain that field.
 
 ```yaml
 # server.yaml
