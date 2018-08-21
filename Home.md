@@ -1,5 +1,7 @@
 Welcome to the Hime wiki!
 
+Hime pronounce as 姫 (ひめ, hi me) in Japanese.
+
 Hime is a "bring your own handler" Go web framework.
 
 Aim to increase productivity for developing MPA (Multiple-Page Application website).
