@@ -8,4 +8,4 @@
   > Yes, why not ? :D
 
 - Who use hime in production ?
-  > See [HimeUsers](https://github.com/acoshift/hime/wiki/HimeUsers)
+  > See [HimeUsers](./HimeUsers)
