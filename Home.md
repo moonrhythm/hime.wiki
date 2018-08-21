@@ -15,3 +15,9 @@ Aim to increase productivity for developing MPA (Multiple-Page Application websi
 - Reduce developer bugs
 
 Hime **DO NOT** aim to be the fastest web framework.
+
+
+### Why some functions use panic
+
+Hime try to reduce developer errors, some error can detect while development.
+Hime will panic for that type of errors.
