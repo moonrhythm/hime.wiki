@@ -117,3 +117,7 @@ list:
 app.Template().ParseConfigFile("web.yaml")
 app.Template().ParseConfigFile("admin.yaml")
 ```
+
+---
+
+Next, see how to [Graceful Shutdown](./graceful-shutdown) server.
