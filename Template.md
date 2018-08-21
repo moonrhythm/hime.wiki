@@ -115,5 +115,5 @@ Output
 
 ---
 
-Next, see how to [Minify Template](https://github.com/acoshift/hime/wiki/Minify-Template),
-and how to use [Component](https://github.com/acoshift/hime/wiki/Component).
+Next, see how to [Minify Template](./Minify-Template),
+and how to use [Component](./Component).
