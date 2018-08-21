@@ -23,7 +23,7 @@ Hime **DO NOT** aim to be the fastest web framework.
 Hime try to reduce developer errors, some error can detect while development.
 Hime will panic for that type of errors.
 
-See [Getting Started](../Getting-Started) for start using Hime
+See [Getting Started](./Getting-Started) for start using Hime
 
 ## Example Projects
 
