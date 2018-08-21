@@ -1,5 +1,3 @@
-# Auto generate self-signed certificate
-
 Hime can help to auto generate self-signed certificate for running https web server while development.
 
 For example, to start https web server on port 8080
