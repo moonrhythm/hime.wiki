@@ -1,8 +1,8 @@
 Hime can read config from YAML/JSON file.
 
-Sometime frontend developer don't want to write Go 🤷‍♂️
+Sometime frontend developer don't want to write Go 🤯
 
-They can write YAML/JSON instead 🤭
+They can write YAML/JSON instead 😬
 
 For example
 
