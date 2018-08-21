@@ -69,3 +69,7 @@ func index(ctx *hime.Context) error {
 	})
 }
 ```
+
+---
+
+Next, see how to [Minify Template](https://github.com/acoshift/hime/wiki/Minify-Template)
