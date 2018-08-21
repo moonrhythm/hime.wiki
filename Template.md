@@ -31,3 +31,41 @@ func index(ctx *hime.Context) error {
 }
 ```
 
+## Load template from files
+
+```html
+<!-- template/index.tmpl -->
+<h1>Hello, {{.Name}}</h1>
+```
+
+```go
+package main
+
+import (
+	"log"
+
+	"github.com/acoshift/hime"
+)
+
+func main() {
+	app := hime.New()
+
+	app.Template().
+		Dir("template").
+		ParseFiles("index", "index.tmpl")
+
+	err := app.
+		Handler(hime.Handler(index)).
+		Address(":8080").
+		ListenAndServe()
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func index(ctx *hime.Context) error {
+	return ctx.View("index", map[string]interface{}{
+		"Name": "Hime",
+	})
+}
+```
