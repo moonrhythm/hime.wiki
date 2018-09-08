@@ -27,7 +27,7 @@ templates:
 - dir: template/web
   root: root
   minify: true
-  components:
+  preload:
   - layout.tmpl
   - components/footer.tmpl
   list:
@@ -39,7 +39,7 @@ templates:
 - dir: template/admin
   root: root
   minify: true
-  components:
+  preload:
   - layout.tmpl
   list:
     admin.dashboard:
@@ -88,7 +88,7 @@ app.ParseConfigFile("routes.yaml")
 dir: template/web
 root: root
 minify: true
-components:
+preload:
 - layout.tmpl
 - components/footer.tmpl
 list:
@@ -104,7 +104,7 @@ list:
 dir: template/admin
 root: root
 minify: true
-components:
+preload:
 - layout.tmpl
 list:
   admin.dashboard:
