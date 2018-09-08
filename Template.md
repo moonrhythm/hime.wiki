@@ -116,4 +116,4 @@ Output
 ---
 
 Next, see how to [Minify Template](./Minify-Template),
-and how to use [Component](./Component).
+and how to use [Preload](./preload) to preload templates.
