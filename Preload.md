@@ -1,4 +1,4 @@
-When some template have to use for multiple view, component can be use in this case.
+When some template have to use for multiple view, preload can be use in this case.
 
 For example
 
@@ -8,11 +8,11 @@ app.Template().
 	ParseFiles("about-us", "about-us.tmpl", "layout.tmpl", "footer.tmpl")
 ```
 
-Can rewrite to use component
+Can rewrite to use preload
 
 ```go
 app.Template().
-	Component("layout.tmpl", "footer.tmpl").
+	Preload("layout.tmpl", "footer.tmpl").
 	ParseFiles("index", "index.tmpl").
 	ParseFiles("about-us", "about-us.tmpl")
 ```
