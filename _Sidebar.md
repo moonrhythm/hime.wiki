@@ -6,6 +6,7 @@ Content
 + [Router](./router)
 + [Middleware](./middleware)
 + [Template](./template)
++ [Preload](./preload)
 + [Component](./component)
 + [Global](./global)
 + [Route](./route)
