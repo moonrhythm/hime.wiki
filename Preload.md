@@ -20,3 +20,5 @@ app.Template().
 ---
 
 Next, see how to [Config](./file-config) hime from file.
+
+And see how to load html/template into template using [Component](./component)
