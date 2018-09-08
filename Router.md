@@ -9,7 +9,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/acoshift/hime"
+	"github.com/moonrhythm/hime"
 )
 
 func main() {
@@ -43,7 +43,7 @@ package main
 import (
 	"log"
 
-	"github.com/acoshift/hime"
+	"github.com/moonrhythm/hime"
 	"github.com/gorilla/mux"
 )
 
@@ -80,7 +80,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/acoshift/hime"
+	"github.com/moonrhythm/hime"
 	"github.com/julienschmidt/httprouter"
 )
 

@@ -6,7 +6,7 @@ package main
 import (
 	"log"
 
-	"github.com/acoshift/hime"
+	"github.com/moonrhythm/hime"
 )
 
 func main() {
@@ -44,7 +44,7 @@ package main
 import (
 	"log"
 
-	"github.com/acoshift/hime"
+	"github.com/moonrhythm/hime"
 )
 
 func main() {
@@ -106,7 +106,7 @@ Output
 <!doctype html>
 <title>Hime Example</title>
 <div id="app">
-	
+
 <h1>Hello, Hime</h1>
 
 </div>

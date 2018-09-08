@@ -15,7 +15,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/acoshift/hime"
+	"github.com/moonrhythm/hime"
 )
 
 func main() {
