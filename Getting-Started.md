@@ -1,6 +1,6 @@
 ## Start hime web server
 
-Hime web server can start very easy 😀
+Hime web server can start very easily 😀
 
 ```go
 package main
@@ -50,12 +50,12 @@ func main() {
 }
 ```
 
-Above code is set `h` as handler
+Above code sets `h` as the handler
 
 ## Using hime.Handler
 
-You can use `net/http` handler to work with hime like above example.
-But if you want to use `hime.Handler` for your handler you can using hime.Handler to wrap
+You can use `net/http` handler to work with hime like the above example.
+But if you want to use `hime.Handler` for your handler you can use hime.Handler to wrap
 hime-style handler into `http.Handler`
 
 ```go
