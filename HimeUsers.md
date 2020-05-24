@@ -3,8 +3,8 @@
 > sort by alphabetical order
 
 - [Acourse](https://acourse.io/)
-- [CIS 2019 - RISE](https://cis.riseaccel.com/)
+- [CIS 2019-2020 - RISE](https://cis.riseaccel.com/)
 - [Deploys.app](https://www.deploys.app)
 - [Health at Home](https://healthathome.in.th/)
-- [Rushh.co](https://rushh.co/)
+- Makro Account Connect Line LIFF
 - [Swapgap](https://www.swapgap.com/)
