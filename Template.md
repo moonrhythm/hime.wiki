@@ -12,20 +12,19 @@ import (
 func main() {
 	app := hime.New()
 
-	app.Template().
-		Parse("index", `<h1>Hello, {{.Name}}</h1>`)
+	t := app.Template()
+	t.Parse("index", `<h1>Hello, {{.Name}}</h1>`)
 
-	err := app.
-		Handler(hime.Handler(index)).
-		Address(":8080").
-		ListenAndServe()
+	app.Handler(hime.Handler(index))
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
 func index(ctx *hime.Context) error {
-	return ctx.View("index", map[string]interface{}{
+	return ctx.View("index", map[string]any{
 		"Name": "Hime",
 	})
 }
@@ -50,21 +49,20 @@ import (
 func main() {
 	app := hime.New()
 
-	app.Template().
-		Dir("template").
-		ParseFiles("index", "index.tmpl")
+	t := app.Template()
+	t.Dir("template")
+	t.ParseFiles("index", "index.tmpl")
 
-	err := app.
-		Handler(hime.Handler(index)).
-		Address(":8080").
-		ListenAndServe()
+	app.Handler(hime.Handler(index))
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
 func index(ctx *hime.Context) error {
-	return ctx.View("index", map[string]interface{}{
+	return ctx.View("index", map[string]any{
 		"Name": "Hime",
 	})
 }
@@ -91,10 +89,10 @@ func index(ctx *hime.Context) error {
 ```
 
 ```go
-app.Template().
-	Dir("template").
-	Root("root").
-	ParseFiles("index", "index.tmpl", "layout.tmpl")
+t := app.Template()
+t.Dir("template")
+t.Root("root")
+t.ParseFiles("index", "index.tmpl", "layout.tmpl")
 ```
 
 Use `template.Root` to lookup template when parsing.

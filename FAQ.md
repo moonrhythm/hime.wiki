@@ -6,6 +6,3 @@
 
 - Do you use hime in production ?
   > Yes, why not ? :D
-
-- Who use hime in production ?
-  > See [HimeUsers](./HimeUsers)

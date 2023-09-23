@@ -8,11 +8,6 @@ For example
 
 ```yaml
 # config.yaml
-server:
-  addr: :8080
-  gracefulShutdown:
-    wait: 5s
-    timeout: 10s
 routes:
   home: /
   about-us: /about-us
@@ -58,18 +53,17 @@ When parsing config, hime won't remove old config,
 but will add or override if new config contain that field.
 
 ```yaml
-# server.yaml
-server:
-  addr: :8080
-  gracefulShutdown:
-    wait: 5s
-    timeout: 10s
-```
-
-```yaml
+# landing.yaml
+globals:
+  base_url: http://localhost:8080
 routes:
   home: /
   about-us: /about-us
+```
+
+```yaml
+# backoffice.yaml
+routes:
   auth.sign-in: /auth/sign-in
   auth.signout: /auth/signout
   admin.dashboard: /admin/dashboard
@@ -77,8 +71,8 @@ routes:
 ```
 
 ```go
-app.ParseConfigFile("server.yaml")
-app.ParseConfigFile("routes.yaml")
+app.ParseConfigFile("landing.yaml")
+app.ParseConfigFile("backoffice.yaml")
 ```
 
 ## Separate template config
@@ -117,7 +111,3 @@ list:
 app.Template().ParseConfigFile("web.yaml")
 app.Template().ParseConfigFile("admin.yaml")
 ```
-
----
-
-Next, see how to [Graceful Shutdown](./graceful-shutdown) server.

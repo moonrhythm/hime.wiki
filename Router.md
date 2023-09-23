@@ -17,10 +17,10 @@ func main() {
 	mux.Handle("/", hime.Handler(index))
 	mux.Handle("/hello/", http.StripPrefix("/hello", hime.Handler(hello)))
 
-	err := hime.New().
-		Handler(mux).
-		Address(":8080").
-		ListenAndServe()
+	app := hime.New()
+	app.Handler(mux)
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -52,10 +52,10 @@ func main() {
 	r.Handle("/", hime.Handler(index))
 	r.Handle("/hello/{name}", hime.Handler(hello))
 
-	err := hime.New().
-		Handler(r).
-		Address(":8080").
-		ListenAndServe()
+	app := hime.New()
+	app.Handler(r)
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -89,10 +89,10 @@ func main() {
 	r.Handler(http.MethodGet, "/", hime.Handler(index))
 	r.Handler(http.MethodGet, "/hello/:name", hime.Handler(hello))
 
-	err := hime.New().
-		Handler(r).
-		Address(":8080").
-		ListenAndServe()
+	app := hime.New()
+	app.Handler(r)
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}

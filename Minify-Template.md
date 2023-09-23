@@ -13,39 +13,38 @@ import (
 func main() {
 	app := hime.New()
 
-	app.Template().
-		Minify().
-		Parse("index", `
-			<!doctype html>
-			<html>
-				<head>
-					<title>Hime</title>
-					<style>
-						h1 {
-							color: blue;
-						}
-					</style>
-				</head>
-				<body>
-					<h1>Hello, {{.Name}}</h1>
-					<script>
-						alert('Hello, {{.Name}}')
-					</script>
-				</body>
-			</html>
-		`)
+	t := app.Template()
+	t.Minify()
+	t.Parse("index", `
+		<!doctype html>
+		<html>
+			<head>
+				<title>Hime</title>
+				<style>
+					h1 {
+						color: blue;
+					}
+				</style>
+			</head>
+			<body>
+				<h1>Hello, {{.Name}}</h1>
+				<script>
+					alert('Hello, {{.Name}}')
+				</script>
+			</body>
+		</html>
+	`)
 
-	err := app.
-		Handler(hime.Handler(index)).
-		Address(":8080").
-		ListenAndServe()
+	app.Handler(hime.Handler(index))
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
 func index(ctx *hime.Context) error {
-	return ctx.View("index", map[string]interface{}{
+	return ctx.View("index", map[string]any{
 		"Name": "Hime",
 	})
 }

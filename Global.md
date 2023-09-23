@@ -1,4 +1,4 @@
-Global is a `map[interface{}]interface{}` acts like app's constant storage.
+Global is a `map[any]any` acts like app's constant storage.
 
 Data can be added to global via `app.Globals`
 

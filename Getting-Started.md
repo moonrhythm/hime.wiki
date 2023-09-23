@@ -12,9 +12,9 @@ import (
 )
 
 func main() {
-	err := hime.New().
-		Address(":8080").
-		ListenAndServe()
+	app := hime.New()
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -40,10 +40,10 @@ func main() {
 		w.Write([]byte("Hello, Hime!"))
 	})
 
-	err := hime.New().
-		Handler(h).
-		Address(":8080").
-		ListenAndServe()
+	app := hime.New()
+	app.Handler(h)
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -72,10 +72,10 @@ func main() {
 		return ctx.String("Hello, Hime!")
 	})
 
-	err := hime.New().
-		Handler(h).
-		Address(":8080").
-		ListenAndServe()
+	app := hime.New()
+	app.Handler(h)
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}

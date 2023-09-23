@@ -16,10 +16,9 @@ func main() {
 
 	h := logRequest(hime.Handler(index))
 
-	err := app.
-		Handler(h).
-		Address(":8080").
-		ListenAndServe()
+	app.Handler(h)
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -48,7 +47,7 @@ func logRequest(h http.Handler) http.Handler {
 }
 ```
 
-### Using [acoshift/middleware](https://github.com/acoshift/middleware)
+### Using [parapet](https://github.com/moonrhythm/parapet) inside hime's app
 
 ```go
 package main
@@ -58,21 +57,17 @@ import (
 	"net/http"
 
 	"github.com/moonrhythm/hime"
-	"github.com/acoshift/middleware"
 )
 
 func main() {
 	app := hime.New()
 
-	h := middleware.Chain(
-		panicRecovery,
-		logRequest,
-	)(hime.Handler(index))
+	app.Server().UseFunc(panicRecovery)
+	app.Server().UseFunc(logRequest)
 
-	err := app.
-		Handler(h).
-		Address(":8080").
-		ListenAndServe()
+	app.Handler(hime.Handler(index))
+	app.Address(":8080")
+	err := app.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
