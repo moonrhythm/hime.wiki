@@ -59,3 +59,40 @@ ctx.AddCookie("session", token, &hime.CookieOptions{
 v := ctx.CookieValue("session")
 ctx.DelCookie("session", nil)
 ```
+
+## Signed cookies
+
+Signed cookies are tamper-evident: the value is signed so a client can read it
+but can not change it without detection. Set a `CookieSigner` on the app to
+enable them — `hime.NewHMACCookieSigner` is a built-in HMAC-SHA256 signer, or
+implement `CookieSigner` yourself.
+
+```go
+app.CookieSigner = hime.NewHMACCookieSigner(secretKey) // 32+ random bytes
+```
+
+Then use the signed counterparts of `AddCookie` / `CookieValue`:
+
+```go
+ctx.AddSignedCookie("session", userID, &hime.CookieOptions{
+	Path:     "/",
+	HttpOnly: true,
+	Secure:   true,
+	SameSite: http.SameSiteLaxMode,
+})
+
+userID := ctx.SignedCookieValue("session") // "" if absent OR tampered
+```
+
+Notes:
+
+- The cookie **name is bound into the signature**, so a signed value can not be
+  moved to a different cookie name. Verification is constant time.
+- `SignedCookieValue` returns `""` for a missing cookie and a tampered one
+  alike (don't trust it either way). To tell them apart, read the raw value with
+  `CookieValue` and call the signer's `Verify` yourself.
+- It **signs but does not encrypt** — the value stays readable by the client.
+  Serve over HTTPS with `Secure` + `HttpOnly`, and use `MaxAge` for expiry (the
+  signature itself never expires).
+- `AddSignedCookie` / `SignedCookieValue` panic if `app.CookieSigner` is unset,
+  and `NewHMACCookieSigner` panics on an empty key.
