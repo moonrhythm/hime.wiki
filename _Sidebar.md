@@ -5,6 +5,8 @@ Content
 + [Getting started with Hime](./getting-started)
 + [Router](./router)
 + [Middleware](./middleware)
++ [Request](./request)
++ [Responses](./responses)
 + [Template](./template)
 + [Preload](./preload)
 + [Component](./component)

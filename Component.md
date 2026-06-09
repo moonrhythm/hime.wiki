@@ -1,5 +1,7 @@
 Component can be used to render inside template, or render as standalone html (for [htmx](https://htmx.org)!).
 
+Component names must be unique. Registering the same name twice (via `ParseComponent`, `ParseComponentFile`, or `Component`) panics.
+
 ## Render inside template
 
 ```go
