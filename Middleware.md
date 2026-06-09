@@ -1,5 +1,5 @@
-Since hime use net/http handler, you can use net/http middleware style,
-or any middleware library that work with net/http.
+Since hime uses net/http handlers, you can use net/http middleware style,
+or any middleware library that works with net/http.
 
 ```go
 package main

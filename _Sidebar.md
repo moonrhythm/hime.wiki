@@ -7,6 +7,7 @@ Content
 + [Middleware](./middleware)
 + [Request](./request)
 + [Responses](./responses)
++ [HTMX](./htmx)
 + [Template](./template)
 + [Preload](./preload)
 + [Component](./component)

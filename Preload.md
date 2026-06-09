@@ -1,10 +1,10 @@
-When some template have to use for multiple view, preload can be use in this case.
+When some templates have to be used for multiple views, preload can be used in this case.
 
 For example
 
 ```go
 t := app.Template()
-t.ParseFiles("index", "index.tmpl", "layout.tmpl", "footer.tmpl").
+t.ParseFiles("index", "index.tmpl", "layout.tmpl", "footer.tmpl")
 t.ParseFiles("about-us", "about-us.tmpl", "layout.tmpl", "footer.tmpl")
 ```
 
@@ -12,8 +12,8 @@ Can rewrite to use preload
 
 ```go
 t := app.Template()
-t.Preload("layout.tmpl", "footer.tmpl").
-t.ParseFiles("index", "index.tmpl").
+t.Preload("layout.tmpl", "footer.tmpl")
+t.ParseFiles("index", "index.tmpl")
 t.ParseFiles("about-us", "about-us.tmpl")
 ```
 

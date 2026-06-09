@@ -53,3 +53,19 @@ func tableBody(ctx *hime.Context) error {
     `, data)
 }
 ```
+
+## Render to a string
+
+`ctx.RenderComponentToString` renders a component to a string instead of writing
+it to the response. It is handy for composing a response from several components
+(for example, htmx out-of-band swaps — see [HTMX](./HTMX)).
+
+```go
+func update(ctx *hime.Context) error {
+    row, err := ctx.RenderComponentToString("row", item)
+    if err != nil {
+        return err
+    }
+    return ctx.HTML(row)
+}
+```

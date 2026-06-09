@@ -1,7 +1,7 @@
-Route is a `map[string]string` use for global route storage
+Route is a `map[string]string` used for global route storage
 like [Global](./Global).
 
-It's handy to use `Route` to store routes combine with `ctx.RedirectTo`
+It's handy to use `Route` to store routes combined with `ctx.RedirectTo`
 
 ```go
 app.Routes(hime.Routes{

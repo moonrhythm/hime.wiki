@@ -1,4 +1,4 @@
-Global is a `map[any]any` acts like app's constant storage.
+Global is a `map[any]any` that acts like app's constant storage.
 
 Data can be added to global via `app.Globals`
 
@@ -11,13 +11,13 @@ app.Globals(hime.Globals{
 })
 ```
 
-For retrieve data via app using `app.Global`
+To retrieve data via app using `app.Global`
 
 ```go
 fmt.Printf("%s: %s\n", app.Global("AppName"), app.Global("AppVersion"))
 ```
 
-For retrieve data via context using `ctx.Global`
+To retrieve data via context using `ctx.Global`
 
 ```go
 func version(ctx *hime.Context) error {

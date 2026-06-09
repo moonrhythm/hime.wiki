@@ -55,3 +55,8 @@ Output
 ```html
 <!doctype html><title>Hime</title><style>h1{color:blue}</style><h1>Hello, Hime</h1><script>alert('Hello, Hime')</script>
 ```
+
+## Custom minifiers
+
+To control which minifiers are used, call `t.MinifyWith` with a
+`hime.TemplateMinifyConfig` instead of `t.Minify()`.

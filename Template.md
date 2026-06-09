@@ -1,4 +1,4 @@
-Hime have built-in `html/template` loader and renderer.
+Hime has a built-in `html/template` loader and renderer.
 
 ```go
 package main
@@ -95,7 +95,7 @@ t.Root("root")
 t.ParseFiles("index", "index.tmpl", "layout.tmpl")
 ```
 
-Use `template.Root` to lookup template when parsing.
+Use `t.Root()` to set the layout template to look up after parsing.
 
 Output
 
@@ -111,7 +111,52 @@ Output
 
 ```
 
+## Custom functions
+
+Register template functions with `app.TemplateFunc` / `app.TemplateFuncs`
+(available to every template) or `t.Func` / `t.Funcs` (on a single loader).
+
+```go
+app.TemplateFunc("upper", strings.ToUpper)
+```
+
+```html
+<h1>{{upper .Name}}</h1>
+```
+
+## Built-in functions
+
+hime registers a few helpers on every template:
+
+- `route` — build a URL from a named [Route](./Route)
+- `global` — read a [Global](./Global)
+- `param` — build a query param for `route`
+- `component` — render a [Component](./Component)
+- `dict` — build a map to pass multiple values to a component or partial
+  (`html/template` has no map literal)
+- `json` — marshal a value to JSON for an inline `<script>` (escapes `<`, `>`, `&`)
+
+```html
+{{component "card" (dict "title" .Title "body" .Body)}}
+
+<script>var state = {{json .State}}</script>
+```
+
+## Load from embed.FS
+
+Use `t.FS` to load templates from an `embed.FS` instead of from disk:
+
+```go
+//go:embed template/*
+var files embed.FS
+
+t := app.Template()
+t.FS(files)
+t.Dir("template")
+t.ParseFiles("index", "index.tmpl")
+```
+
 ---
 
 Next, see how to [Minify Template](./Minify-Template),
-and how to use [Preload](./preload) to preload templates.
+and how to use [Preload](./Preload) to preload templates.

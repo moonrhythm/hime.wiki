@@ -82,6 +82,12 @@ func main() {
 }
 ```
 
+## Cloning an app
+
+`app.Clone()` returns a copy with the same server settings, routes, globals,
+templates, and cookie signer — handy for deriving per-host or per-environment
+variants from a shared base.
+
 ---
 
 Next, see how to use [Router](./Router)
