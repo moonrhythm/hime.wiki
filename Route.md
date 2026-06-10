@@ -67,3 +67,23 @@ Output
 ```html
 <a href="/product/ebook?name=hime&id=2">Hime</a>
 ```
+
+## Highlight the active link
+
+`ctx.IsRoute(name)` reports whether a route is the most specific match for the
+current request path — handy for highlighting the active navigation link. Pass
+`ctx` as the view data so the template can call it.
+
+```go
+func page(ctx *hime.Context) error {
+	return ctx.View("page", ctx)
+}
+```
+
+```html
+<a href="{{route "users"}}" class="{{if .IsRoute "users"}}active{{end}}">Users</a>
+```
+
+On `/admin/users/42` the `/admin/users` route is active but its `/admin` parent
+is not (most specific wins). Matching is path-segment aware, so `/` is active
+only on exactly `/`.

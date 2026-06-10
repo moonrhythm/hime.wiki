@@ -82,3 +82,28 @@ ctx.SafeRedirect(userInput) // strips the host, defeating open redirects
 ```
 
 See [Route](./Route) for named routes.
+
+## Flash messages
+
+Flash messages are shown once on the next request — the post/redirect/get
+pattern. They are kept in a cookie (no session store) and cleared on read.
+
+```go
+func save(ctx *hime.Context) error {
+	// ... save ...
+	ctx.AddFlash("success", "Saved!")
+	return ctx.Redirect("/items")
+}
+
+func list(ctx *hime.Context) error {
+	return ctx.View("items", map[string]any{"flash": ctx.Flashes()})
+}
+```
+
+```html
+{{range .flash.success}}<div class="ok">{{.}}</div>{{end}}
+```
+
+`Flashes` returns the messages keyed by category and clears them; call it before
+writing the response. Flash messages are not signed — keep them to
+non-sensitive UI text.

@@ -96,3 +96,31 @@ Notes:
   signature itself never expires).
 - `AddSignedCookie` / `SignedCookieValue` panic if `app.CookieSigner` is unset,
   and `NewHMACCookieSigner` panics on an empty key.
+
+## Form state
+
+`ctx.FormState()` captures the submitted values and lets you attach per-field
+validation errors, so a failed form re-renders with the user's input instead of
+making them retype.
+
+```go
+func signup(ctx *hime.Context) error {
+	form := ctx.FormState()
+	if !strings.Contains(form.Value("email"), "@") {
+		form.AddError("email", "Enter a valid email")
+	}
+	if form.HasErrors() {
+		return ctx.View("signup", map[string]any{"Form": form})
+	}
+	// ... create the account ...
+	return ctx.Redirect("/welcome")
+}
+```
+
+```html
+<input name="email" value="{{.Form.Value "email"}}">
+{{if .Form.HasError "email"}}<span class="err">{{.Form.Error "email"}}</span>{{end}}
+```
+
+Values: `Value`, `Values`, `SetValue` (pre-fill an edit form). Errors:
+`AddError`, `Error` (first message), `Errors` (all), `HasError`, `HasErrors`.
