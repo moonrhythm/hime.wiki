@@ -183,7 +183,37 @@ hime never sets cache headers for you:
 - `HX-*` request headers are client-controlled. Use them to pick the *framing*
   (fragment vs full page) only — never for authorization, and never to skip
   CSRF checks.
-- hime ships no CSRF middleware; wire your token with `hx-headers`, e.g.
-  `<body hx-headers='{"X-CSRF-Token": "{{.Token}}"}'>`. Prefer per-session
-  tokens (or set `hx-history="false"`): htmx snapshots pages into
-  localStorage, so per-request tokens leak into the snapshot.
+
+### CSRF
+
+Set `SameSite=Lax` (or `Strict`) **explicitly** on your session cookie and
+never mutate state on GET — that alone stops classic cross-site form CSRF in
+modern browsers. (Explicit matters: browser *default*-Lax behavior is not
+uniform and Chrome's default carries a POST grace window for fresh cookies.)
+
+The remaining gap is same-**site**-but-cross-**origin** attackers (a
+subdomain takeover, user content hosted on a subdomain). Cover it with a few
+lines of your own middleware — hime ships none by design:
+
+```go
+func csrfGuard(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet, http.MethodHead, http.MethodOptions:
+			h.ServeHTTP(w, r)
+			return
+		}
+		switch r.Header.Get("Sec-Fetch-Site") {
+		case "same-origin", "none", "": // "" = old client; check Origin instead if you must support them
+			h.ServeHTTP(w, r)
+		default:
+			http.Error(w, "cross-origin request rejected", http.StatusForbidden)
+		}
+	})
+}
+```
+
+If you use token middleware anyway, wire it with `hx-headers`, e.g.
+`<body hx-headers='{"X-CSRF-Token": "{{.Token}}"}'>`, and prefer per-session
+tokens (or set `hx-history="false"`): htmx snapshots pages into localStorage,
+so per-request tokens leak into the snapshot.
