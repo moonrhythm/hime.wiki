@@ -97,6 +97,20 @@ t.ParseFiles("index", "index.tmpl", "layout.tmpl")
 
 Use `t.Root()` to set the layout template to look up after parsing.
 
+## Fragments
+
+`ctx.View` can render a single `{{block}}`/`{{define}}` of a view instead of
+the whole page, addressed as `"view#fragment"`:
+
+```go
+ctx.View("index#body", data) // render only the "body" template of "index"
+```
+
+Because of this, `#` is reserved — registering a template or component name
+containing it panics at parse time. Fragments render through the same minify
+and ETag pipeline as full pages. See [HTMX](./HTMX) for the partial-rendering
+workflow this enables.
+
 Output
 
 ```html

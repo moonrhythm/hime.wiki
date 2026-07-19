@@ -56,6 +56,10 @@ func handler(ctx *hime.Context) error {
 }
 ```
 
+`View` can also render a single `{{block}}`/`{{define}}` of a view with
+`ctx.View("index#content", data)`, and `ctx.ViewPartial` picks fragment vs
+full page for htmx requests — see [HTMX](./HTMX).
+
 See [Template](./Template) and [Component](./Component) for details.
 
 ## ETag
@@ -63,6 +67,12 @@ See [Template](./Template) and [Component](./Component) for details.
 Enable ETag globally with `app.ETag = true`, or per response with `ctx.ETag(true)`.
 When enabled, `View`, `Component`, `Render`, `JSON`, `XML`, and `HTML` compute a
 weak ETag and reply `304 Not Modified` when the request's `If-None-Match` matches.
+
+## Cache control
+
+`ctx.NoCache()` (chainable) sets `Cache-Control: no-store`, opting the response
+out of browser and shared caches. For cacheable responses that branch on htmx
+headers, see [Caching in HTMX](./HTMX#caching).
 
 ## Files and raw data
 
@@ -82,6 +92,9 @@ ctx.SafeRedirect(userInput) // strips the host, defeating open redirects
 ```
 
 See [Route](./Route) for named routes.
+
+With `app.HTMXAwareRedirect = true`, the whole family answers htmx partial
+requests with `HX-Redirect` + `204` instead of a `3xx` — see [HTMX](./HTMX).
 
 ## Flash messages
 
